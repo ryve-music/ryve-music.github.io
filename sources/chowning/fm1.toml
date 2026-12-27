@@ -13,5 +13,5 @@ author = "custom"
 description = "A carrier and a modulator, their frequencies on the screen, and a still oscilloscope of the result. Turn the modulator from a slow vibrato up to audio rate and hear the vibrato turn into a new timbre."
 tags = ["fm", "experimental"]
 repo = "https://github.com/ryve-music/ryve-music.github.io"
-install = "https://ryve-music.github.io/installer/chowning.html"
+install = "https://ryve-music.github.io/#chowning"
 screenshot = "docs/img/screen.png"

@@ -1,11 +1,13 @@
-# ryve : firmwares pour le FM-1
+# Les firmwares de mes vidéos
+
+Les firmwares des tutos de [@ryve.music](https://www.tiktok.com/@ryve.music), à installer sur un M-VAVE FM-1 depuis le navigateur.
 
 Le site : **https://ryve-music.github.io/**
 
-| Firmware | Version | Type | Page d'installation | Code |
-| --- | --- | --- | --- | --- |
-| [Chaîne du son](https://ryve-music.github.io/#chaine-du-son) | 4.4 | Tuto en huit étapes | [Installer](https://ryve-music.github.io/installer/chaine-du-son.html) | [`sources/chaine-du-son`](sources/chaine-du-son) |
-| [Chowning](https://ryve-music.github.io/#chowning) | 1.0 | Expérience | [Installer](https://ryve-music.github.io/installer/chowning.html) | [`sources/chowning`](sources/chowning) |
+| Firmware | Version | Type | Code |
+| --- | --- | --- | --- |
+| [Chaîne du son](https://ryve-music.github.io/#chaine-du-son) | 4.4 | Tuto en huit étapes | [`sources/chaine-du-son`](sources/chaine-du-son) |
+| [Chowning](https://ryve-music.github.io/#chowning) | 1.0 | Expérience | [`sources/chowning`](sources/chowning) |
 
 > Firmwares non officiels, sans lien avec M-VAVE et sans garantie. Sauvegarde tes presets avant d'installer.
 

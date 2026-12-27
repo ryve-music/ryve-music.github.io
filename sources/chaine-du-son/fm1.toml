@@ -15,5 +15,5 @@ author = "custom"
 description = "The subtractive signal path in eight steps: oscillator, gate, envelope, filter, a second oscillator slowed down to an LFO, modulation. Made to be filmed: no text unless asked, and the screen can be mirrored to a computer."
 tags = ["synth", "experimental"]
 repo = "https://github.com/ryve-music/ryve-music.github.io"
-install = "https://ryve-music.github.io/installer/chaine-du-son.html"
+install = "https://ryve-music.github.io/#chaine-du-son"
 screenshot = "docs/img/screen.png"
