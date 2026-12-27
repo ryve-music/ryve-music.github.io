@@ -849,7 +849,7 @@ const bar = (p) => {
   $("dbar").style.setProperty("--p", p + "%"); $("dbar").setAttribute("aria-valuenow", Math.round(p)); $("dn").textContent = Math.round(p) + " %";
 };
 /* no: le bouton de gauche, yes: celui de droite (null: caché) */
-const buttons = (no, yes) => { $("dno").hidden = !no; $("dno").textContent = no || ""; $("dgo").hidden = !yes; $("dgo").textContent = yes || ""; };
+const buttons = (no, yes) => { $("dno").hidden = !no; $("dno").textContent = no || ""; $("dgo").hidden = !yes; $("dgo").textContent = yes || ""; $("dgo").classList.toggle("main", yes !== "Copier le lien"); };
 const lock = (on) => { writing = on; document.querySelectorAll("[data-install],#stockfile").forEach((b) => { b.disabled = on; }); };
 addEventListener("beforeunload", (e) => { if (writing) { e.preventDefault(); e.returnValue = ""; } });
 addEventListener("resize", room);
