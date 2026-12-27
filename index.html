@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>ryve firmwares</title>
+<html lang="fr"><head><meta charset="utf-8"><title>ryve</title>
 <meta name="claude:search" content="Les firmwares des vidéos tuto de ryve, pour le synthé FM-1. On choisit un firmware sur un grand écran animé, on l'écoute, et on l'installe sur son FM-1 sans quitter la page, avec une barre de progression. Fond sombre et bleu, dans le style de l'écran du synthé.">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" href="icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta property="og:site_name" content="ryve">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Retrouve les firmwares de mes vidéos tuto et installe-les sur ton FM-1, depuis cette page.">
-<meta property="og:title" content="ryve : les firmwares de mes vidéos"><meta property="og:description" content="Retrouve les firmwares de mes tutos et installe-les sur ton FM-1."><meta property="og:image" content="https://ryve-music.github.io/img/apercu.png"><meta property="og:url" content="https://ryve-music.github.io/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="ryve"><meta property="og:description" content="Retrouve les firmwares de mes tutos et installe-les sur ton FM-1."><meta property="og:image" content="https://ryve-music.github.io/img/apercu.png"><meta property="og:url" content="https://ryve-music.github.io/"><meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:Barlow;src:url(fonts/Barlow-400.woff2);font-weight:400;font-display:swap}@font-face{font-family:Barlow;src:url(fonts/Barlow-600.woff2);font-weight:600;font-display:swap}@font-face{font-family:BSC;src:url(fonts/BarlowSemiCondensed-700.woff2);font-weight:700;font-display:swap}
 :root{color-scheme:dark;--bg:#07090f;--line:#2a3244;--ink:#f3f1ee;--mut:#a3aabb;--blue:#5c9eff}
@@ -16,7 +17,7 @@ h1,h2,h3{font:700 clamp(34px,5vw,52px)/1.03 BSC,"Arial Narrow",Arial,sans-serif;
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <style>
-.bar{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;padding-block:14px}.bar b{font:700 30px/44px BSC,Arial,sans-serif;margin-right:auto}.bar a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
+.bar{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;padding-block:14px}.bar img{margin-right:auto}.bar a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}.bar a:hover{text-decoration:underline}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center;padding-block:clamp(12px,3vw,40px) clamp(40px,6vw,80px)}.hero h1+p{margin-top:18px;font-size:19px;color:var(--mut)}
 .now{margin-top:clamp(24px,3vw,40px);padding-top:22px;border-top:2px solid var(--line)}.now h2{font-size:28px}.now p{margin-top:6px;color:var(--mut)}
 .scr{border:2px solid var(--line);border-radius:18px;background:#050508;padding:clamp(6px,1vw,12px)}.scr video{display:block;width:100%;aspect-ratio:1;border-radius:8px}
@@ -25,7 +26,7 @@ h1,h2,h3{font:700 clamp(34px,5vw,52px)/1.03 BSC,"Arial Narrow",Arial,sans-serif;
 @media(max-width:480px){.b{padding:0 16px;font-size:16px}}
 </style>
 <div class="in" id="top">
-<div class="bar"><b>ryve</b><a href="https://www.instagram.com/ryve.music/">Instagram</a><a href="https://www.tiktok.com/@ryve.music">TikTok</a></div>
+<div class="bar"><img src="logo.png" width="56" height="56" alt="ryve"><a href="https://www.instagram.com/ryve.music/">Instagram</a><a href="https://www.tiktok.com/@ryve.music">TikTok</a></div>
 <div class="hero"><div><h1>Les firmwares de mes vidéos</h1><p>Retrouve ici les firmwares de mes tutos. Installe-les sur ton FM-1 et refais la vidéo chez toi, à ton rythme.</p>
 <div class="now" aria-live="polite"><h2 id="nname">Chaîne du son</h2><p id="ntag">D&#x27;un oscillateur à un son de synthé</p></div><p class="go"><button type="button" class="b main" id="ninst" data-install="chaine-du-son">Installer</button><button type="button" class="b" id="snd">Écouter</button><a class="b" id="nmore" href="#chaine-du-son">Voir le détail</a></p></div>
 <div class="play"><div class="scr"><video id="vid" src="media/chaine-du-son.mp4" poster="img/chaine-du-son-2.png" muted loop playsinline preload="metadata" aria-label="Démonstration du firmware choisi"></video></div>
