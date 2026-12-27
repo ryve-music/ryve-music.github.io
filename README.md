@@ -1,0 +1,26 @@
+# ryve : firmwares pour le FM-1
+
+Le site : **https://ryve-music.github.io/**
+
+| Firmware | Version | Type | Page d'installation | Code |
+| --- | --- | --- | --- | --- |
+| [Chaîne du son](https://ryve-music.github.io/#chaine-du-son) | 4.4 | Tuto en huit étapes | [Installer](https://ryve-music.github.io/installer/chaine-du-son.html) | [`sources/chaine-du-son`](sources/chaine-du-son) |
+| [Chowning](https://ryve-music.github.io/#chowning) | 1.0 | Expérience | [Installer](https://ryve-music.github.io/installer/chowning.html) | [`sources/chowning`](sources/chowning) |
+
+> Firmwares non officiels, sans lien avec M-VAVE et sans garantie. Sauvegarde tes presets avant d'installer.
+
+## Compiler
+
+Avec [fm1-base](https://github.com/charlesvestal/fm1-base), non modifié, au commit `146c05c` :
+
+```sh
+git clone --recurse-submodules https://github.com/charlesvestal/fm1-base
+cd fm1-base && git checkout 146c05c && git submodule update
+tools/setup_toolchain.sh
+cp -r ../ryve-music.github.io/sources/chaine-du-son .
+python3 tools/build.py chaine-du-son --release 4.4
+```
+
+## Licence et crédits
+
+MPL-2.0 (`LICENSE`). Construit sur fm1-base de Charles Vestal et felucca-bsp, issus de Felucca de Leo Kuroshita (Hügelton Instruments). Le détail des composants est dans [LICENSING.md](https://github.com/charlesvestal/fm1-base/blob/main/LICENSING.md). Police Barlow : SIL Open Font License (`fonts/OFL.txt`).

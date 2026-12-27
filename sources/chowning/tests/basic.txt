@@ -1,0 +1,56 @@
+wait 700
+shot boot.png
+expect fc_x10 2200
+expect fm_x100 50
+expect sounding 0
+tap PLAY
+wait 30
+expect sounding 1
+wait 400
+shot vibrato_a.png
+wait 500
+shot vibrato_b.png
+turn K2 12
+wait 30
+expect fm_x100 100
+turn K4 2
+wait 30
+expect ratio 1
+expect fm_x100 22000
+turn K3 30
+wait 300
+shot ratio1.png
+turn K4 3
+wait 300
+shot rac2.png
+key 7 down
+wait 300
+expect fc_x10 2616
+shot key.png
+key 7 up
+tap PLAY
+wait 30
+expect sounding 0
+tap HOME
+wait 30
+wav sweep.wav
+tap ARP
+wait 30
+expect sweeping 1
+expect sounding 1
+wait 2000
+shot sweep_02.png
+wait 4000
+shot sweep_06.png
+wait 3000
+shot sweep_09.png
+wait 4000
+shot sweep_13.png
+wait 4000
+shot sweep_17.png
+wait 6000
+shot sweep_23.png
+wavstop
+expect sweeping 0
+expect ratio 1
+expect fm_x100 22000

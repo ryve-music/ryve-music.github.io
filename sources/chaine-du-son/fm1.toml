@@ -1,0 +1,19 @@
+# SYNTHLAB 4: the signal path in eight steps, made to be filmed (tools/build.py)
+name = "SYNTHLAB"
+id_prefix = "FM-1_68"
+usb_manufacturer = "fm1-base"
+usb_product = "SYNTHLAB FM-1"
+words = "words.tsv"
+mirror = true
+usb_serial = true               # a computer sees a new device, not the last firmware it knew on this FM-1
+usb_audio_first = true          # (off its default: the serial is this firmware's own; the interfaces stay as they were)
+ble = false                    # no Bluetooth: fewer SDK parts needed, nothing to pair
+tagline = "the subtractive signal path, stage by stage: oscillator, amplifier, filter, modulation"
+licence = "MPL-2.0"
+credits = "Built on fm1-base by Charles Vestal (MPL-2.0)."
+author = "custom"
+description = "The subtractive signal path in eight steps: oscillator, gate, envelope, filter, a second oscillator slowed down to an LFO, modulation. Made to be filmed: no text unless asked, and the screen can be mirrored to a computer."
+tags = ["synth", "experimental"]
+repo = "https://github.com/ryve-music/ryve-music.github.io"
+install = "https://ryve-music.github.io/installer/chaine-du-son.html"
+screenshot = "docs/img/screen.png"

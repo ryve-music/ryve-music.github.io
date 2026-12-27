@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>ryve firmwares</title>
+<meta name="claude:search" content="Site de firmwares gratuits pour le synthé FM-1 : Chaîne du son, un tuto en huit étapes, et Chowning, une expérience de synthèse FM. On choisit un firmware sur un grand écran animé, on l'écoute, on lit ses commandes et on ouvre sa page d'installation. Fond sombre, dans le style des écrans du synthé.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Des firmwares gratuits pour le FM-1 : la chaîne du son en huit étapes, et l'expérience de Chowning qui a donné la synthèse FM. À écouter ici, à installer depuis le navigateur.">
+<meta property="og:title" content="ryve : firmwares pour le FM-1"><meta property="og:description" content="La chaîne du son en huit étapes, et l'expérience de Chowning."><meta property="og:image" content="https://ryve-music.github.io/img/apercu.png"><meta property="og:url" content="https://ryve-music.github.io/"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Barlow;src:url(fonts/Barlow-400.woff2);font-weight:400;font-display:swap}@font-face{font-family:Barlow;src:url(fonts/Barlow-600.woff2);font-weight:600;font-display:swap}@font-face{font-family:BSC;src:url(fonts/BarlowSemiCondensed-700.woff2);font-weight:700;font-display:swap}
+:root{color-scheme:dark;--navy:#17284f;--bg:#07090f;--pan:#0d1119;--line:#262d3d;--ink:#f3f1ee;--mut:#a3aabb;--blue:#5c9eff;--red:#ff5478;--org:#ff9640}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font:700 clamp(34px,5vw,52px)/1.03 BSC,"Arial Narrow",Arial,sans-serif;margin:0;text-wrap:balance;letter-spacing:-.01em}p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.b{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font:600 17px/1 Barlow,Arial,sans-serif;text-decoration:none;border:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+.top{padding-bottom:clamp(28px,5vw,64px)}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-block:14px}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}nav a:first-child{font:700 30px/1 BSC,Arial,sans-serif;margin-right:auto}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:clamp(8px,2vw,28px)}
+.hero p{margin-top:18px;font-size:19px}#now{font-weight:600;min-height:3.1em}
+.unit{background:linear-gradient(160deg,#f8f4ea,#ded6c4);border-radius:26px;padding:clamp(14px,2.4vw,28px);box-shadow:0 2px 0 #fff inset,0 -3px 0 #c2b9a4 inset,0 0 0 1px #000}
+.scr{position:relative;background:#050508;border-radius:14px;padding:clamp(8px,1.4vw,16px)}.scr video{display:block;width:100%;aspect-ratio:1;border-radius:4px;background:#050508}
+#snd{position:absolute;right:clamp(16px,2.4vw,28px);bottom:clamp(16px,2.4vw,28px);background:var(--ink);color:#07090f;box-shadow:0 0 0 3px #050508}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(5px,.8vw,10px);margin-top:clamp(12px,1.8vw,22px)}
+.keys button{min-height:clamp(64px,8vw,92px);padding:0 6px 14px;display:flex;align-items:flex-end;justify-content:center;border:0;border-radius:8px;background:linear-gradient(#2b427c,var(--navy));color:#fff;font:700 clamp(18px,1.9vw,22px)/1 BSC,"Arial Narrow",Arial,sans-serif;cursor:pointer;box-shadow:0 5px 0 #0b1630;transition:transform .08s,box-shadow .08s}
+.keys button[aria-pressed=true]{transform:translateY(4px);box-shadow:0 1px 0 #0b1630;background:var(--c);color:#07090f}.keys button:focus-visible{outline-color:#17171c}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero p{margin-top:12px;font-size:17px}#now{min-height:0}nav a:first-child{flex-basis:100%}nav{column-gap:18px}}
+@media(max-width:420px){.keys{gap:4px}.unit{padding:12px}}
+</style>
+<div class="top" id="top" style="--c:#5c9eff;--i:#07090f"><div class="in">
+<nav aria-label="Site"><a href="#top">ryve</a><a href="#installer">Installer</a><a href="https://www.instagram.com/ryve.music/">Instagram</a><a href="https://www.tiktok.com/@ryve.music">TikTok</a></nav>
+<div class="hero"><div><h1>Des firmwares pour le FM-1</h1><p>Deux façons d'apprendre la synthèse directement sur un petit synthé à 70 €. Gratuits, avec leur code. Appuie sur une touche pour voir et écouter.</p>
+<p id="now" aria-live="polite">Chaîne du son : d&#x27;un oscillateur à un son de synthé. <a href="#chaine-du-son">Voir ce firmware</a></p></div>
+<div class="unit"><div class="scr"><video id="vid" src="media/chaine-du-son.mp4" poster="img/chaine-du-son-2.png" muted loop playsinline preload="metadata" aria-label="Démonstration du firmware choisi"></video><button type="button" class="b" id="snd">Écouter</button></div>
+<div class="keys" role="group" aria-label="Choisir un firmware"><button type="button" id="k-chaine-du-son" data-f="chaine-du-son" aria-pressed="true">Chaîne du son</button><button type="button" id="k-chowning" data-f="chowning" aria-pressed="false">Chowning</button></div></div></div></div></div>
+<style>
+.fw{border-top:1px solid var(--line);padding-block:clamp(44px,7vw,96px)}.fw:nth-of-type(odd){background:var(--pan)}
+.fw header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,5vw,72px);align-items:start}.kind{color:var(--c);font-weight:600;margin-bottom:8px}
+.beta{margin-top:14px;padding:12px 14px;border:2px solid currentColor;border-radius:8px;font-size:16px}.go{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}.fw .b{background:var(--c);color:var(--i)}.go a:not(.b){display:inline-flex;align-items:center;min-height:44px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:clamp(28px,4vw,48px)}figure{margin:0}.shots img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#050508}figcaption{margin-top:10px;color:var(--mut)}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;margin:clamp(24px,3vw,36px) 0 0}dt{font:700 21px/1.2 BSC,Arial,sans-serif}dd{margin:2px 0 0;color:var(--mut)}
+.path{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:clamp(28px,4vw,44px) 0 0;padding:0;font-weight:600;font-size:15px;line-height:1.2}.path li{border-top:3px solid var(--blue);padding-top:10px}.path li:nth-child(n+2){border-color:var(--ink)}.path li:nth-child(3),.path li:nth-child(4),.path li:nth-child(6),.path li:nth-child(7){border-color:var(--red)}.path li:nth-child(5){border-color:var(--org)}
+@media(max-width:820px){.fw header{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:repeat(2,minmax(0,1fr))}.path{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px}}
+@media(max-width:560px){.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-5vw;padding-inline:5vw;scroll-padding:5vw}.shots figure{flex:0 0 74%;scroll-snap-align:start}.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="fw" id="chaine-du-son" style="--c:#5c9eff;--i:#07090f"><div class="in">
+<header><div><p class="kind">Chaîne du son 4.4, tuto en huit étapes</p><h2>D&#x27;un oscillateur à un son de synthé</h2></div><div><p>La chaîne du son se construit sous tes doigts, un module à la fois. Chaque réglage est conservé à l&#x27;étape suivante, et tu finis avec ton propre son.</p>
+<p class="go"><a class="b" href="installer/chaine-du-son.html">Installer Chaîne du son</a> <a href="https://github.com/ryve-music/ryve-music.github.io/tree/main/sources/chaine-du-son">Code source</a></p></div></header>
+<ol class="path"><li>Oscillateur</li><li>Gate</li><li>Enveloppe</li><li>Quatre enveloppes</li><li>Filtre</li><li>LFO</li><li>Modulation</li><li>Chaîne complète</li></ol><div class="shots"><figure><img src="img/chaine-du-son-1.png" width="480" height="480" loading="lazy" alt="Écran de Chaîne du son : Le gate : ouvert ou fermé"><figcaption>Le gate : ouvert ou fermé</figcaption></figure><figure><img src="img/chaine-du-son-2.png" width="480" height="480" loading="lazy" alt="Écran de Chaîne du son : Quatre enveloppes côte à côte"><figcaption>Quatre enveloppes côte à côte</figcaption></figure><figure><img src="img/chaine-du-son-3.png" width="480" height="480" loading="lazy" alt="Écran de Chaîne du son : Le LFO, sous les 20 Hz"><figcaption>Le LFO, sous les 20 Hz</figcaption></figure></div><dl><div><dt>SELECT</dt><dd>étape suivante ou précédente</dd></div><div><dt>K1 à K4</dt><dd>les réglages affichés</dd></div><div><dt>PLAY</dt><dd>tenir ou couper la note</dd></div><div><dt>ARP</dt><dd>afficher le texte d&#x27;aide, en anglais</dd></div></dl></div></section><section class="fw" id="chowning" style="--c:#ff6a45;--i:#07090f"><div class="in">
+<header><div><p class="kind">Chowning 1.0, expérience</p><h2>Quand un vibrato devient un timbre</h2></div><div><p>En 1967, John Chowning accélère un vibrato jusqu&#x27;à ne plus l&#x27;entendre comme un vibrato. La synthèse FM vient de là. Refais l&#x27;expérience avec deux sinus et un oscilloscope figé.</p>
+<p class="go"><a class="b" href="installer/chowning.html">Installer Chowning</a> <a href="https://github.com/ryve-music/ryve-music.github.io/tree/main/sources/chowning">Code source</a></p></div></header>
+<div class="shots"><figure><img src="img/chowning-1.png" width="480" height="480" loading="lazy" alt="Écran de Chowning : À 0,5 Hz : un vibrato"><figcaption>À 0,5 Hz : un vibrato</figcaption></figure><figure><img src="img/chowning-2.png" width="480" height="480" loading="lazy" alt="Écran de Chowning : Vers 50 Hz : autre chose apparaît"><figcaption>Vers 50 Hz : autre chose apparaît</figcaption></figure><figure><img src="img/chowning-3.png" width="480" height="480" loading="lazy" alt="Écran de Chowning : À 220 Hz : un nouveau timbre"><figcaption>À 220 Hz : un nouveau timbre</figcaption></figure></div><dl><div><dt>ARP</dt><dd>l&#x27;expérience automatique, 22 secondes</dd></div><div><dt>K1 et K2</dt><dd>fréquences des deux oscillateurs</dd></div><div><dt>K3</dt><dd>profondeur de la modulation</dd></div><div><dt>K4</dt><dd>rapport fixe entre les deux</dd></div></dl></div></section>
+<style>
+.how{border-top:1px solid var(--line);padding-block:clamp(44px,7vw,96px)}.how ol{list-style:none;padding:0;margin:clamp(24px,4vw,44px) 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.how p{color:var(--mut)}.how h3{font-size:26px;margin-bottom:8px}.how li{border-top:3px solid var(--ink);padding-top:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,72px)}.me{background:var(--pan);border-block:1px solid var(--line);padding-block:clamp(40px,6vw,80px)}.me h2{margin-bottom:14px}.me .b{border:1px solid var(--ink)}.me .b:hover{background:var(--ink);color:#07090f}footer{padding-block:36px 48px;font-size:15px;color:var(--mut)}footer p+p{margin-top:10px}@media(max-width:820px){.how ol,.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how" id="installer"><div class="in"><h2>Installer un firmware prend trois étapes</h2>
+<ol><li><h3>Sauvegarde tes presets</h3><p>Le firmware remplace celui d'origine, et ce que tu as enregistré sur le FM-1 peut être effacé.</p></li>
+<li><h3>Branche le FM-1 en USB</h3><p>Sur un ordinateur, avec Chrome ou Edge. Ferme Ableton et les autres logiciels de musique. Un téléphone ne suffit pas.</p></li>
+<li><h3>Ouvre la page du firmware</h3><p>Clique sur « Install » et accepte l'accès MIDI. La page est en anglais. Ne débranche rien avant la fin.</p></li></ol>
+<div class="two"><div><h3>Revenir au firmware d'origine</h3><p>Chaque page d'installation a une partie « Back to the stock firmware » avec le fichier de M-VAVE et la marche à suivre.</p></div>
+<div><h3>Reconnaître le firmware</h3><p>Une fois branchés, ils s'appellent «&nbsp;SYNTHLAB&nbsp;» (Chaîne du son) et «&nbsp;CHOWNING&nbsp;» sur l'ordinateur.</p></div></div></div></section>
+<section class="me"><div class="in"><h2>Les vidéos sont sur Instagram et TikTok</h2><p>Une question, un bug, une idée de firmware : écris-moi là-bas.</p><p class="go"><a class="b" href="https://www.instagram.com/ryve.music/">Instagram @ryve.music</a><a class="b" href="https://www.tiktok.com/@ryve.music">TikTok @ryve.music</a></p></div></section>
+<footer><div class="in"><p>Projet indépendant, sans lien avec M-VAVE. Ces firmwares ne sont pas officiels et sont fournis sans garantie : tu les installes à tes risques.</p>
+<p>Code sous licence MPL-2.0, sur <a href="https://github.com/ryve-music/ryve-music.github.io">GitHub</a>. Construits sur <a href="https://github.com/charlesvestal/fm1-base">fm1-base</a> de Charles Vestal et felucca-bsp, issus de Felucca de Leo Kuroshita (Hügelton Instruments). Les démos sont filmées dans le simulateur de fm1-base.</p></div></footer>
+<script>
+{
+const D={"chaine-du-son": ["#5c9eff", "#07090f", "Chaîne du son", "D'un oscillateur à un son de synthé"], "chowning": ["#ff6a45", "#07090f", "Chowning", "Quand un vibrato devient un timbre"]},$=i=>document.getElementById(i),v=$("vid"),s=$("snd"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const label=()=>{s.textContent=v.muted||v.paused?"Écouter":"Couper le son"};
+function pick(id){const [c,i,n,h]=D[id],t=$("top"),m=v.muted;t.style.setProperty("--c",c);t.style.setProperty("--i",i);
+document.querySelectorAll(".keys button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===id));
+const a=document.createElement("a");a.href="#"+id;a.textContent="Voir ce firmware";$("now").replaceChildren(n+" : "+h[0].toLowerCase()+h.slice(1)+". ",a);
+v.src="media/"+id+".mp4";v.poster="img/"+id+"-2.png";v.muted=m;if(!still||!m)v.play().catch(()=>{});label()}
+document.querySelectorAll(".keys button").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.f)));
+s.addEventListener("click",()=>{if(v.muted||v.paused){v.muted=false;v.currentTime=0;v.play().catch(()=>{})}else v.muted=true;label()});
+v.addEventListener("play",label);v.addEventListener("pause",label);
+new IntersectionObserver(e=>{if(!e[0].isIntersecting)v.pause();else if(!still)v.play().catch(()=>{})}).observe(v);
+}
+</script></body></html>
