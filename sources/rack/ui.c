@@ -1328,20 +1328,22 @@ static void songs_page(void)
 
 #include "logo.h"
 #define LOGO_MS 1400u                    /* how long after the start it stays, unless something is touched */
-void app_splash(void)                    /* the logo, drawn by hand, on the Mid look's grey, whatever the look chosen is */
+#define LOGO_BG RGB(8, 9, 16)            /* the site's: a warm white on near black, whatever the look chosen is */
+#define LOGO_INK RGB(244, 239, 228)
+void app_splash(void)                    /* the logo, drawn by hand */
 {
     const uint8_t *p = LOGO;
     int32_t x = 0, y = 0, b;
     uint32_t n = 0, v = 0;
     for (b = 0; b < 4; b++) {
-        cv_begin(240, 60, TH[0].panel);
+        cv_begin(240, 60, LOGO_BG);
         while (y < LOGO_H && y + (240 - LOGO_H) / 2 < (b + 1) * 60) {
             if (!n) {
                 v = *p >> 4;
                 n = (*p++ & 15u) + 1u;
             }
             if (v)
-                cv_px[(uint32_t)(y + (240 - LOGO_H) / 2 - b * 60) * 240u + (uint32_t)(x + (240 - LOGO_W) / 2)] = swap16(mix16(TH[0].panel, TH[0].ink, v * 32u / 15u));
+                cv_px[(uint32_t)(y + (240 - LOGO_H) / 2 - b * 60) * 240u + (uint32_t)(x + (240 - LOGO_W) / 2)] = swap16(mix16(LOGO_BG, LOGO_INK, v * 32u / 15u));
             n--;
             if (++x == LOGO_W) {
                 x = 0;
