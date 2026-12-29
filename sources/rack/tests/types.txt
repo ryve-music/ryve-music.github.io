@@ -1,0 +1,171 @@
+# RACK: any track can be anything; its clips stay; the EQ's shapes
+wait 900
+tap EDIT
+expect el 0
+expect type2 2
+# chords to strings, and along their sounds: its own first
+turn K1 3 400
+wait 400
+expect type2 5
+expect snd2 28
+turn K2 1
+wait 400
+expect snd2 29
+turn ALGO -2 300
+wait 400
+expect type2 5
+turn K1 -9 60
+wait 600
+expect type2 0
+# a second drum kit: the white keys are pads, the clip has steps
+expect snd2 0
+turn ALGO 1
+wait 400
+expect snd2 1
+tap SEQ
+tapkey w0
+tapkey w8
+expect nev2 2
+tapkey w4
+turn K2 3 60
+expect roll4 4
+# .. and back: its notes are still there, no roll
+tap EDIT
+expect view 1
+turn K1 1
+wait 400
+expect type2 1
+expect oct2 -2
+expect nev2 3
+tap PLAY
+wait 1500
+expect gate2 0
+tap PLAY
+# the first track a lead, the drums elsewhere: MIDI channel 10 finds them
+turn SELECT -2 60
+turn PRESET -9 60
+turn K1 3 400
+wait 400
+expect type0 3
+turn SELECT 3 60
+turn K1 -9 60
+wait 600
+expect type3 0
+tap SEQ
+tapkey w0
+tap EDIT
+midi 99 24 64
+wait 50
+midi 89 24 00
+# a wavetable on each of the others, all at once
+turn SELECT -3 60
+key 4 down
+key 8 down
+midi 91 30 64
+midi 92 40 64
+tap PLAY
+wait 900
+expect gate0 1
+key 4 up
+key 8 up
+midi 81 30 00
+midi 82 40 00
+wait 200
+expect gate0 0
+tap PLAY
+# the EQ: a low cut, a bell, a notch
+press FX
+tapkey w3
+release FX
+turn PRESET 2 60
+tap FX
+turn ALGO -9 60
+turn ALGO 3 60
+expect lay 0
+turn K1 -1
+expect p0.21 2
+turn PRESET 1
+expect lay 1
+turn K3 10 30
+turn K2 -5 30
+expect p0.22 4
+turn PRESET 1
+expect lay 2
+turn K1 -1
+expect p0.23 5
+# an LFO on one of its knobs, held or by its page
+press LFO
+turn K2 20 5
+release LFO
+expect nlfo 3
+tap LFO
+expect lfo 1
+expect tgt 9
+turn K1 -1
+expect tgt 8
+tap LFO
+expect lay 2
+# solo, kept with the project; a copy of a clip by holding EDIT
+tap SEL
+tap SEL
+expect mute0 2
+tap SEQ
+turn PRESET -3 60
+tapkey 4
+press EDIT
+wait 1100
+release EDIT
+expect view 2
+expect clip0 1
+expect nev0 1
+press SAVE
+tapkey w2
+release SAVE
+wait 900
+tap SAVE
+tapkey w5
+wait 900
+expect type0 0
+expect type3 3
+tap SAVE
+tapkey w2
+wait 900
+expect type0 3
+expect type1 1
+expect type2 1
+expect type3 0
+expect mute0 2
+expect p0.21 2
+expect p0.23 5
+expect busy 0
+# another sound while a long chord plays: it goes on with that sound
+tap SEL
+expect mute0 0
+turn SELECT 1
+tap SEQ
+turn PRESET 1
+wait 50
+expect clip1 1
+turn K2 9 60
+expect len 1536
+tapkey 0
+tapkey 4
+expect nev1 2
+tap EDIT
+turn PRESET -9 60
+turn K1 3 300
+wait 500
+expect type1 4
+tap PLAY
+wait 700
+expect gate1 2
+turn ALGO 1
+wait 500
+expect gate1 2
+turn K1 1
+wait 500
+expect type1 5
+expect gate1 2
+tap PLAY
+wait 100
+expect gate1 0

@@ -1,0 +1,523 @@
+# RACK: every page, a recording of four bars, the steps, a roll, the effects on and off, a project kept
+wait 1500
+expect view 0
+expect run 0
+expect trk 2
+expect slot -1
+# SELECT goes along the tracks, everywhere
+turn SELECT 1
+expect trk 3
+turn SELECT 1
+expect trk 3
+turn SELECT -3 60
+expect trk 0
+expect bars0 1
+# four bars of drums, 128 hits: all of them kept
+tap SEQ
+expect view 2
+turn K4 2 60
+expect bars0 4
+tap REC
+expect rec 2
+tap PLAY
+wait 20
+expect rec 1
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+tapkey w3
+wait 45
+expect nev0 128
+tap REC
+expect rec 0
+tap PLAY
+press REC
+wait 1100
+release REC
+expect nev0 0
+turn K4 -2 60
+expect bars0 1
+# steps, a roll on a hat; longer: what it plays goes on
+tapkey 8
+expect lane 3
+tapkey w0
+tapkey w4
+expect nev0 2
+turn K2 3 60
+expect roll4 4
+expect roll0 1
+turn K4 1
+expect bars0 2
+expect nev0 4
+tapkey w4
+expect nev0 3
+turn K4 -3 60
+expect bars0 17
+turn K4 2 60
+expect bars0 1
+# the drums in threes: twelve steps a bar, and back; what is there stays
+tapkey 8
+expect tern0 0
+turn K2 1
+expect tern0 1
+tapkey w13
+tapkey w11
+expect roll11 1
+turn K2 1
+expect roll11 2
+tapkey w11
+expect roll11 0
+turn K2 -1
+expect tern0 0
+# the other tracks: a key puts its note where K1 stands
+turn SELECT 1
+expect trk 1
+turn K1 3 60
+expect at 144
+tapkey 0
+tapkey 7
+expect nev1 2
+expect at 144
+# Start moves by the length, from wherever it is; SEQ held: by sixteenths
+turn K2 4 60
+expect len 192
+expect at 144
+turn K1 1
+expect at 336
+turn K1 -1
+turn K1 -1
+expect at 0
+press SEQ
+turn K1 3 60
+release SEQ
+expect view 2
+expect at 72
+expect len 192
+tapkey 3
+expect nev1 3
+turn K1 2 60
+expect at 456
+expect bar 1
+turn K1 -2 60
+expect at 72
+# the same key again: as long as K2 says; once more: gone
+turn K2 -2 60
+tapkey 3
+expect nev1 3
+tapkey 3
+expect nev1 2
+# longer than what is left: it stays
+turn K2 5 60
+expect len 1536
+turn K1 1
+expect at 72
+turn K2 -7 60
+expect len 48
+# in threes: the length says so, the clip keeps it
+turn K2 -1
+expect len 32
+expect tern1 1
+expect at 72
+turn K1 1
+expect at 96
+turn K1 1
+expect at 128
+tapkey 5
+expect nev1 3
+press SEQ
+turn K1 1
+release SEQ
+expect at 144
+turn K2 1
+expect len 48
+expect tern1 0
+turn K1 -1
+expect at 96
+turn K1 -2 60
+expect at 0
+# .. recorded as they are played, on this page too
+turn PRESET 1
+wait 50
+expect clip1 1
+tap REC
+key 4 down
+wait 700
+expect run 1
+key 4 up
+wait 200
+key 5 down
+wait 100
+key 5 up
+expect nev1 2
+tap REC
+tap PLAY
+tap HOME
+# EDIT: the rack of the track; PRESET goes along its pages: what it is, then its knobs
+tap EDIT
+expect view 1
+expect el 0
+expect trk 1
+turn ALGO 1
+wait 400
+expect snd1 1
+turn PRESET 1
+expect lay 1
+turn PRESET 1
+expect lay 2
+turn PRESET 1
+expect el 1
+turn PRESET -1
+expect el 0
+expect lay 2
+turn PRESET 1
+expect el 1
+press LFO
+turn K1 20 5
+release LFO
+tap LFO
+expect lfo 1
+turn K2 4 5
+turn ALGO 1
+tap LFO
+turn PRESET 1
+expect el 2
+# the envelope has nothing for ALGO to change
+turn ALGO 1
+turn ALGO 1
+expect p1.14 60
+turn PRESET 1
+expect el 3
+tap FX
+wait 100
+expect fx1 0
+press FX
+tapkey w1
+tapkey w2
+tapkey w9
+release FX
+expect fx1 268
+turn PRESET 1
+expect lay 1
+turn PRESET 1
+expect el 4
+turn PRESET 1
+expect el 5
+turn PRESET 1
+expect lay 1
+turn K2 1
+expect mode1 2
+turn PRESET 1
+expect el 6
+tap ARP
+tap SEL
+expect mute1 1
+expect silent1 1
+expect silent2 0
+tap SEL
+expect mute1 2
+wait 50
+expect silent1 0
+expect silent2 1
+tap SEL
+expect mute1 0
+wait 50
+expect silent2 0
+# one Beat Repeat in all
+turn SELECT 1
+press FX
+tapkey w9
+release FX
+expect fx1 12
+tap GLO
+turn PRESET 1
+turn PRESET 1
+turn PRESET 1
+turn K3 1
+# kept in place 2; another one asks first when this one has changed
+press SAVE
+tapkey w1
+release SAVE
+wait 900
+expect slot 1
+expect dirty 0
+turn SELECT -3 60
+turn K1 2
+expect dirty 1
+tap SAVE
+expect view 4
+tapkey w4
+wait 300
+expect slot 1
+tapkey w4
+wait 900
+expect slot 4
+expect nev0 0
+press SAVE
+tapkey w4
+release SAVE
+wait 700
+tap SAVE
+tapkey w1
+wait 900
+expect slot 1
+expect nev0 3
+expect roll4 0
+expect fx1 12
+expect nev1 2
+midi 93 48 64
+wait 200
+midi 83 48 00
+wait 100
+expect busy 0
+flash_dump rack_flash.bin

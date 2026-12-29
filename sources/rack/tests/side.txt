@@ -1,0 +1,41 @@
+# the kick pushes the chords down, though its track is muted
+wait 1500
+turn SELECT -3 60
+tap SEQ
+wait 1800
+tapkey w0
+tapkey w4
+tapkey w8
+tapkey w12
+turn SELECT 2 60
+tap HOME
+tap EDIT
+turn PRESET 6 60
+expect el 4
+turn K1 30 30
+tap SEL
+wait 100
+tap SEL
+wait 100
+tap SEL
+expect mute2 0
+turn SELECT -3 60
+tap SEL
+turn SELECT 2 60
+expect mute0 1
+tap PLAY
+key 4 down
+wait 700
+wait 10
+wait 3000
+expect duck 255
+# the source: any track but itself
+expect src2 1
+turn ALGO 1
+expect src2 2
+turn ALGO 1
+expect src2 3
+turn ALGO 1
+expect src2 5
+turn ALGO 1
+expect src2 1

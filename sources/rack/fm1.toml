@@ -1,0 +1,24 @@
+# RACK: a groovebox, four tracks of clips and an LFO behind every knob (tools/build.py)
+name = "RACK"
+id_prefix = "FM-1_72"
+usb_manufacturer = "fm1-base"
+usb_product = "RACK FM-1"
+o2 = ["dsp/eng.c", "dsp/fx.c"]
+o2_cflags = ["-DFM_COPEX"]     # sine, exp, log by the CPU's own instruction (the FM-1 only)
+words = "words.tsv"
+mirror = true
+usb_serial = true
+usb_audio_first = true
+ble = false
+pool_spare = 2048              # every track can have a wavetable: the room is spent on them
+cpu2 = true                    # part of the voices on the second core
+cpu2_fallback = true           # .. and one core, fewer voices, if it fails
+tagline = "a groovebox: four tracks, clips, an LFO on any knob"
+licence = "MPL-2.0"
+credits = "Built on fm1-base by Charles Vestal (MPL-2.0)."
+author = "ryve"
+description = "Four tracks side by side, each drums, bass, chords, lead, pads or strings, with four clips. Every track goes through a sound, a filter, an envelope, ten effects to turn on and off, echo, reverb and an arpeggiator, and any of those knobs can be moved by its own LFO."
+tags = ["synth", "drum-machine", "midi"]
+repo = "https://github.com/ryve-music/ryve-music.github.io"
+install = "https://ryve-music.github.io/#rack"
+screenshot = "docs/img/screen.png"

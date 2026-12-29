@@ -1,0 +1,53 @@
+# a key held over the same note in the clip: it goes on
+wait 900
+turn SELECT 1 60
+tap SEQ
+expect trk 3
+tapkey 4
+wait 100
+tap HOME
+tap PLAY
+wait 1300
+key 4 down
+wait 300
+expect gate3 1
+wait 2000
+expect gate3 1
+wait 6000
+expect gate3 1
+key 4 up
+wait 100
+expect gate3 0
+tap PLAY
+wait 200
+# a lead held while chords and a bass play all around: it goes on
+midi 93 48 64
+wait 50
+midi 92 30 64
+midi 92 34 64
+midi 92 37 64
+midi 92 3b 64
+midi 91 20 64
+wait 50
+midi 92 40 64
+midi 92 43 64
+midi 92 46 64
+midi 92 4a 64
+midi 91 22 64
+wait 50
+expect gate3 1
+midi 83 48 00
+midi 82 30 00
+midi 82 34 00
+midi 82 37 00
+midi 82 3b 00
+midi 82 40 00
+midi 82 43 00
+midi 82 46 00
+midi 82 4a 00
+midi 81 20 00
+midi 81 22 00
+wait 200
+expect gate1 0
+expect gate2 0
+expect gate3 0

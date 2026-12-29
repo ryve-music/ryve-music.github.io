@@ -1,0 +1,10 @@
+# after a real power cycle (FM1B_FLASH=rack_flash.bin): it wakes up with the last project
+wait 1500
+expect slot 1
+expect nev0 3
+expect nev1 2
+expect fx1 12
+expect run 0
+tap PLAY
+wait 500
+expect run 1

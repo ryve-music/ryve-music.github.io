@@ -6,10 +6,11 @@ Le site : **https://ryve-music.github.io/**
 
 | Firmware | Version | Type | Code |
 | --- | --- | --- | --- |
+| [RACK](https://ryve-music.github.io/#rack) | bêta 4.2 | Groovebox à quatre pistes ([mode d'emploi](sources/rack/MODE_EMPLOI.md)) | [`sources/rack`](sources/rack) |
 | [Chaîne du son](https://ryve-music.github.io/#chaine-du-son) | 4.4 | Tuto en huit étapes | [`sources/chaine-du-son`](sources/chaine-du-son) |
 | [Chowning](https://ryve-music.github.io/#chowning) | 1.0 | Expérience | [`sources/chowning`](sources/chowning) |
 
-> Firmwares non officiels, sans lien avec M-VAVE et sans garantie. Sauvegarde tes presets avant d'installer.
+> Firmwares non officiels, sans lien avec M-VAVE ni Ableton et sans garantie. Sauvegarde tes presets avant d'installer.
 
 ## Compiler
 
@@ -22,6 +23,8 @@ tools/setup_toolchain.sh
 cp -r ../ryve-music.github.io/sources/chaine-du-son .
 python3 tools/build.py chaine-du-son --release 4.4
 ```
+
+RACK se compile avec fm1-base au commit `ef33f45` : `python3 tools/build.py rack`.
 
 ## Licence et crédits
 
