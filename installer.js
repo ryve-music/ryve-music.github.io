@@ -914,7 +914,16 @@ async function run() {
     else failed("Erreur : " + (e && e.message || e));
   } finally { if (up) keep(up.answered); lock(false); }
 }
+/* le compteur d'installations : une installation réussie télécharge un petit fichier de la release « compteur »,
+   et GitHub compte ses téléchargements. Ni cookie ni identifiant. Seulement sur le vrai site, jamais pour l'original.
+   Lire les chiffres : https://api.github.com/repos/ryve-music/ryve-music.github.io/releases/tags/compteur (download_count) */
+function count(j) {
+  if (!j.id || j.stock || location.hostname !== "ryve-music.github.io") return;
+  fetch("https://github.com/ryve-music/ryve-music.github.io/releases/download/compteur/" + j.id + ".txt",
+    { mode: "no-cors", cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" }).catch(() => {});
+}
 function finished(j) {
+  count(j);
   bar(100); $("dh").textContent = j.done; text(j.first); buttons("Fermer", null);
 }
 /* introuvable : les ports au nom inhabituel, à essayer à la main */
