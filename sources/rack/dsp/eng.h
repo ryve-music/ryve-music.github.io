@@ -78,6 +78,7 @@ void eng_rec(int on);                    /* on while stopped: the first note sta
 void eng_launch(int t, int clip);        /* on the next bar; now when nothing plays */
 void eng_clip_clear(int t);              /* the clip it is on .. and again: puts it back */
 
+extern volatile float eng_bend[NT];       /* the computer's pitch wheel, semitones */
 extern volatile int eng_quality, eng_sel;       /* the track shown: what is recorded, and seen */
 /* for the screen */
 extern volatile int o_run, o_rec, o_q[NT];      /* o_q: the clip that waits for the bar, -1 */

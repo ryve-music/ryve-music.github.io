@@ -19,6 +19,10 @@ enum { OBJ_SET, OBJ_PANEL, OBJ_SONG, OBJ_NOBJ = OBJ_SONG + 24 };
 
 #define APP_SPLASH                       /* the logo, before anything else runs */
 void app_splash(void);
+#define APP_USB_CAPTURE                  /* the computer's share of the sound, before the speaker loses its own */
+const int32_t *app_usb_capture(const int32_t *lr, uint32_t n);
+#define APP_SYSEX                        /* for plat_usb_alive: RACK has no frames of its own */
+int app_sysex(const uint8_t *p, uint32_t n);
 #define APP_REDRAW
 void app_redraw(void);
 #define APP_OVERLOAD

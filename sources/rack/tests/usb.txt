@@ -1,0 +1,61 @@
+# the output: speaker, both, USB; the computer's notes, pedal, wheel
+wait 1700
+tap GLO
+turn PRESET 4 60
+wait 400
+expect spk 100
+midi 90 40 64
+wait 700
+turn K1 1
+wait 400
+expect spk 0
+midi 80 40 0
+wait 200
+midi 90 40 64
+wait 300
+wait 300
+usb unplug
+wait 200
+expect spk 100
+wait 300
+usb plug
+wait 100
+expect spk 0
+turn K1 -1
+wait 100
+turn K1 -1
+wait 300
+wait 300
+midi 80 40 0
+wait 100
+expect gate2 0
+midi 90 40 64
+midi B0 40 7F
+wait 50
+midi 80 40 0
+wait 50
+expect gate2 1
+midi B0 40 0
+wait 50
+expect gate2 0
+midi E0 0 7F
+wait 20
+expect bend 196
+midi E0 0 40
+wait 20
+expect bend 0
+midi 90 45 64
+wait 20
+turn SELECT 1
+wait 50
+midi 80 45 0
+wait 50
+expect gate2 0
+midi 91 30 64
+wait 30
+expect gate1 1
+midi B1 7B 0
+wait 50
+expect gate1 0
+tap HOME
+wait 200

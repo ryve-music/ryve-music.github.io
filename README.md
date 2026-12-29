@@ -6,7 +6,7 @@ Le site : **https://ryve-music.github.io/**
 
 | Firmware | Version | Type | Code |
 | --- | --- | --- | --- |
-| [RACK](https://ryve-music.github.io/#rack) | bêta 4.3 | Groovebox façon Ableton, quatre pistes ([mode d'emploi](https://ryve-music.github.io/mode-emploi.html)) | [`sources/rack`](sources/rack) |
+| [RACK](https://ryve-music.github.io/#rack) | bêta 4.4 | Groovebox façon Ableton, quatre pistes ([mode d'emploi](https://ryve-music.github.io/mode-emploi.html)) | [`sources/rack`](sources/rack) |
 | [Chaîne du son](https://ryve-music.github.io/#chaine-du-son) | 4.4 | Tuto en huit étapes | [`sources/chaine-du-son`](sources/chaine-du-son) |
 | [Chowning](https://ryve-music.github.io/#chowning) | 1.0 | Expérience | [`sources/chowning`](sources/chowning) |
 

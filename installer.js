@@ -902,7 +902,7 @@ async function run() {
     text(L("Recherche du FM-1.", "Looking for the FM-1."));
     let img = j.image;
     if (!img) {
-      const r = await fetch(j.pkg);
+      const r = await fetch(j.pkg, { cache: "no-cache" });
       if (!r.ok) throw new Error(L("le fichier du firmware n'a pas pu être chargé (", "the firmware file could not be loaded (") + r.status + ")");
       const raw = new Uint8Array(await r.arrayBuffer());
       try { if (productOf(raw) !== j.product) throw 0; img = logicalImage(raw); checkUfw(img); } catch (_) { throw fail("badpkg", ""); }

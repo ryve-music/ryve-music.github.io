@@ -41,7 +41,9 @@ static struct {
     uint32_t aud_off;
 } st;
 static int logo_on;                      /* the boot screen is still up */
-static struct { uint32_t magic; uint8_t theme, noclick, last, rsv; } set;       /* last: the project it wakes up with, + 1 */
+static struct { uint32_t magic; uint8_t theme, noclick, last, out; } set;       /* last: the project it wakes up with, + 1; out: OUT_ */
+enum { OUT_BOTH, OUT_SPK, OUT_USB };
+static volatile int spk_on = 1, usb_on = 1;            /* where the sound goes now */
 PLAT_POOL static song_t next;
 #define OBJ_W 960                        /* words of a stored object */
 #define SONG_W ((int)((sizeof(song_t) + 3u) / 4u))
@@ -681,21 +683,125 @@ static void step_busy(void)
 }
 
 /* ------------------------------------------------------------------- the audio --- */
+static uint32_t in_on[NT][4], in_sus[NT][4];           /* the computer's notes: down, and let go under its pedal */
+static uint8_t in_ped[NT];                             /* the channel that holds the pedal on it, + 1 */
+static void in_off(int t, uint32_t n)
+{
+    uint32_t b = 1u << (n & 31u);
+    if (!(in_on[t][n >> 5] & b))
+        return;
+    in_on[t][n >> 5] &= ~b;
+    if (in_ped[t])
+        in_sus[t][n >> 5] |= b;
+    else
+        eng_note(t, (int)n, 0);
+}
+static void in_lift(int t, uint32_t m[4])
+{
+    uint32_t n;
+    for (n = 0; n < 128u; n++)
+        if (m[n >> 5] >> (n & 31u) & 1u)
+            eng_note(t, (int)n, 0);
+    m[0] = m[1] = m[2] = m[3] = 0;
+}
+static int in_echo(int t, uint32_t n)                  /* a key of ours, sent back by the computer: it sounds already */
+{
+    int k;
+    for (k = 0; k < NKEYS; k++)
+        if (st.knote[k] == n && st.ktrk[k] == t)
+            return 1;
+    return 0;
+}
+static void midi_msg(uint32_t pkt)
+{
+    uint32_t s = pkt >> 8 & 0xF0u, ch = pkt >> 8 & 15u, d1 = pkt >> 16 & 127u, d2 = pkt >> 24 & 127u, b = 1u << (d1 & 31u);
+    int any = ch != 9u && (ch < 1u || ch > 3u), i;     /* channel 10 the first drums, 2-4 those tracks, any other the one shown */
+    int t = ch == 9u ? (eng_dr[0] ? 0 : eng_dr[1] ? 1 : eng_dr[2] ? 2 : eng_dr[3] ? 3 : 0) : any ? eng_sel & 3 : (int)ch;
+    if (s == 0x90u && d2) {
+        if (in_echo(t, d1))
+            return;
+        if ((in_on[t][d1 >> 5] | in_sus[t][d1 >> 5]) & b)   /* struck again under the pedal */
+            eng_note(t, (int)d1, 0);
+        in_on[t][d1 >> 5] |= b;
+        in_sus[t][d1 >> 5] &= ~b;
+        eng_note(t, (int)d1, (int)d2);
+    } else if (s == 0x80u || s == 0x90u) {
+        if (any && !(in_on[t][d1 >> 5] & b))           /* another track was shown when it began */
+            for (i = 0; i < NT; i++)
+                if (in_on[i][d1 >> 5] & b)
+                    t = i;
+        in_off(t, d1);
+    } else if (s == 0xE0u) {
+        for (i = 0; any && i < NT; i++)
+            eng_bend[i] = 0.0f;
+        eng_bend[t] = (float)((int)(d2 << 7 | d1) - 8192) / 4096.0f;
+    } else if (s == 0xB0u && d1 >= 16u && d1 < 16u + NT)
+        cc_in[d1 - 16u] = (uint8_t)(d2 + 1u);
+    else if (s == 0xB0u && d1 == 64u) {
+        if (d2 >= 64u)
+            in_ped[t] = (uint8_t)(ch + 1u);
+        else
+            for (i = 0; i < NT; i++)
+                if (in_ped[i] == ch + 1u) {
+                    in_ped[i] = 0;
+                    in_lift(i, in_sus[i]);
+                }
+    } else if (s == 0xB0u && (d1 == 120u || d1 == 123u))   /* the computer stopped: nothing of its own hangs */
+        for (i = 0; i < NT; i++)
+            if (any || i == t) {
+                in_ped[i] = 0;
+                eng_bend[i] = 0.0f;
+                in_lift(i, in_on[i]);
+                in_lift(i, in_sus[i]);
+            }
+}
+PLAT_POOL static int32_t cap[2u * APP_BLOCK];
+static float spk_g = 1.0f, usb_g = 1.0f;
+static void fade(int32_t *x, uint32_t n, float *g, float to)   /* on or off over one block, no click */
+{
+    float d = (to - *g) / (float)n;
+    uint32_t i;
+    if (*g == 1.0f && to == 1.0f)
+        return;
+    for (i = 0; i < n; i++) {
+        *g += d;
+        x[2u * i] = (int32_t)((float)x[2u * i] * *g);
+        x[2u * i + 1u] = (int32_t)((float)x[2u * i + 1u] * *g);
+    }
+    *g = to;
+}
+const int32_t *app_usb_capture(const int32_t *lr, uint32_t n)
+{                                                      /* the computer's copy first, then ours is turned down in place: what
+                                                        * the computer plays is added after, and is always heard */
+    const int32_t *r = lr;
+    if (!usb_on && usb_g == 0.0f)
+        r = 0;
+    else if (n <= APP_BLOCK && (!usb_on || usb_g != 1.0f || !spk_on || spk_g != 1.0f)) {
+        memcpy(cap, lr, n * 8u);
+        fade(cap, n, &usb_g, usb_on ? 1.0f : 0.0f);
+        r = cap;
+    }
+    fade((int32_t *)(uintptr_t)lr, n, &spk_g, spk_on ? 1.0f : 0.0f);
+    return r;
+}
 void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
 {
     uint32_t pkt;
     int port;
-    while (plat_midi_in(&pkt, &port)) {
-        uint32_t s = pkt >> 8 & 0xF0u, ch = pkt >> 8 & 15u, d1 = pkt >> 16 & 127u, d2 = pkt >> 24 & 127u;
-        int t = ch == 9u ? (eng_dr[0] ? 0 : eng_dr[1] ? 1 : eng_dr[2] ? 2 : eng_dr[3] ? 3 : 0) : ch >= 1u && ch <= 3u ? (int)ch : eng_sel;           /* channel 10 the first drums, 2-4 those tracks, any other the one shown */
-        if (s == 0x90u && d2)
-            eng_note(t, (int)d1, (int)d2);
-        else if (s == 0x80u || s == 0x90u)
-            eng_note(t, (int)d1, 0);
-        else if (s == 0xB0u && d1 >= 16u && d1 < 16u + NT)
-            cc_in[d1 - 16u] = (uint8_t)(d2 + 1u);
-    }
+    while (plat_midi_in(&pkt, &port))
+        midi_msg(pkt);
     eng_render(lr, n, (float)master_q12 / 4096.0f * 8000000.0f);
+    if (!plat_usb_audio_rec())                         /* else app_usb_capture does it, once it has its copy */
+        fade(lr, n, &spk_g, spk_on ? 1.0f : 0.0f);
+}
+int app_sysex(const uint8_t *p, uint32_t n) { (void)p; (void)n; return 0; }
+static void route(void)                                /* only to the computer: while there is one, or it would be mute */
+{
+    int on = set.out != OUT_USB || !plat_usb_alive();
+    if (on != spk_on && set.out == OUT_USB && st.view != V_GLO)
+        say(on ? "Speaker on" : "Sound on USB only");
+    spk_on = on;
+    usb_on = set.out != OUT_SPK;
 }
 void app_overload(void)
 {
@@ -1125,6 +1231,12 @@ static void turn(int k, int32_t e)
         if (k == 1) sg.swing = (uint8_t)clamp(sg.swing + (int)e * 2, 0, 127);
         if (k == 2) sg.gain = (uint8_t)clamp(sg.gain + (int)e, 0, 127);
         if (k == 3) sg.g[G_GLUE] = (uint8_t)clamp(sg.g[G_GLUE] + (int)e * 2, 0, 127);
+    } else if (st.gpg == 4) {
+        static const uint8_t O[3] = {OUT_SPK, OUT_BOTH, OUT_USB};
+        if (k == 0) {
+            set.out = O[clamp((set.out == OUT_SPK ? 0 : set.out == OUT_BOTH ? 1 : 2) + s, 0, 2)];
+            set_keep();
+        }
     } else {
         if (k == 0) sg.key = (uint8_t)((sg.key + s + 12) % 12);
         if (k == 1) sg.scale = (uint8_t)clamp(sg.scale + s, 0, NSCALE - 1);
@@ -1313,7 +1425,7 @@ static void page_go(int d)               /* PRESET: along what this view has */
         st.step = st.at = -1;
         st.bar = 0;
     } else if (st.view == V_GLO) {
-        st.gpg = clamp(st.gpg + d, 0, 3);
+        st.gpg = clamp(st.gpg + d, 0, 4);
         st.lfo = st.tgt = st.lay = 0;
     } else if (st.view == V_EL) {
         int n = st.el + d, l = st.lay + d;
@@ -1563,9 +1675,10 @@ void app_ui_init(void)
         set.magic = 0;
         if (plat_store_load(OBJ_SET, &set, sizeof set) != (int)sizeof set || set.magic != SET_MAGIC) {
             set.magic = SET_MAGIC;
-            set.theme = set.noclick = set.last = 0;
+            set.theme = set.noclick = set.last = set.out = 0;
         }
         set.theme = (uint8_t)clamp(set.theme, 0, 2);
+        set.out = set.out > OUT_USB ? OUT_BOTH : set.out;
         eng_click = !set.noclick;
         names_read();
         song_go(set.last >= 1 && set.last <= NUSER && st.used[set.last - 1] ? set.last - 1 : -1);
@@ -1582,6 +1695,7 @@ void app_frame(void)
 {
     static uint32_t at;
     uint32_t now = plat_ms(), b;
+    route();
     input();
     step_busy();
     if (logo_on && now < LOGO_MS && !st.btn && !st.keys && !st.view)              /* everything plays already */
@@ -1622,6 +1736,8 @@ int app_expect(const char *what, int *got)
     if (!strcmp(what, "rec")) { *got = o_rec; return 1; }
     if (!strcmp(what, "quality")) { *got = eng_quality; return 1; }
     if (!strcmp(what, "out")) { *got = (int)(o_out * 1000.0f); return 1; }
+    if (!strcmp(what, "spk")) { *got = (int)(spk_g * 100.0f); return 1; }
+    if (!strcmp(what, "bend")) { *got = (int)(eng_bend[2] * 100.0f); return 1; }
     if (!strcmp(what, "nlfo")) { for (*got = 0, i = 0; i < NLFO; i++) *got += eng_lf[i].dep > 0; return 1; }
     while (what[n] && !(what[n] >= '0' && what[n] <= '9') && n < 15u) a[n] = what[n], n++;
     t = atoi(what + n) & 3;

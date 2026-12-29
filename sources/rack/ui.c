@@ -15,6 +15,8 @@ static const theme_t *th = &TH[0];
 #define RED RGB(255, 62, 62)
 #define BLACK RGB(10, 10, 10)
 #define PALE RGB(206, 206, 206)
+#define DIM_ RGB(82, 82, 82)
+#define DARK RGB(48, 48, 48)
 #define VIOLET RGB(166, 156, 255)        /* whatever has to do with an LFO */
 static const uint16_t TC[NT] = {RGB(255, 164, 44), RGB(20, 200, 224), RGB(128, 220, 80), RGB(255, 138, 176)};      /* the tracks */
 static uint16_t ac;                      /* .. the one shown */
@@ -588,6 +590,38 @@ static void fx_strip(void)               /* the ten effects, in the order the so
             box(x + 1, 76, 20, 2, RGB(255, 255, 255));
     }
 }
+static float loud(int t) { return fm_clampf(1.0f + 0.13f * fm_log2f(o_lev[t] + 0.001f), 0.0f, 1.0f); }
+static void out_wire(int32_t x, int32_t w, int on)     /* the way there, filled by what goes along it */
+{
+    float l = fm_clampf(1.0f + 0.13f * fm_log2f(o_out + 0.001f), 0.0f, 1.0f);
+    int32_t i, k = w / 6, y = DY + DH / 2;
+    for (i = 0; i < k; i++) {                          /* from the middle outwards */
+        int32_t j = x < 120 ? k - 1 - i : i;
+        box(x + 6 * i, y - 1, 4, 3, on && (float)j < l * (float)k ? ORANGE : DARK);
+    }
+}
+static void out_pic(void)                              /* the speaker, RACK, the computer: where the sound goes */
+{
+    int32_t y = DY + DH / 2, i;
+    int us = usb_on && plat_usb_alive();
+    uint16_t a = spk_on ? ORANGE : DIM_, b = us ? ORANGE : DIM_;
+    box(DX + 17, y - 7, 9, 15, a);                     /* a speaker */
+    for (i = 0; i < 11; i++)
+        box(DX + 26 + i, y - 7 - i, 1, 15 + 2 * i, a);
+    if (spk_on)
+        for (i = 0; i < 2; i++)
+            box(DX + 41 + 6 * i, y - 6 - 5 * i, 3, 13 + 10 * i, a);
+    out_wire(DX + 57, 30, spk_on);
+    rbox(103, y - 17, 34, 35, PALE);                   /* RACK: its four tracks */
+    for (i = 0; i < NT; i++)
+        box(108 + 6 * i, y + 12 - (int32_t)(24.0f * loud(i)), 5, 1 + (int32_t)(24.0f * loud(i)), BLACK);
+    out_wire(143, 30, us);
+    box(DX + DW - 47, y - 17, 34, 25, b);              /* a computer */
+    box(DX + DW - 44, y - 14, 28, 19, BLACK);
+    box(DX + DW - 52, y + 11, 44, 5, b);
+    if (us && plat_usb_audio_rec())
+        disc((float)(DX + DW) - 30.0f, (float)y - 4.5f, 5.0f, RED, 1.0f);
+}
 static void part_pic(uint32_t now)
 {
     float v[8];
@@ -602,6 +636,10 @@ static void part_pic(uint32_t now)
             if (S[sg.scale] >> ((i + 12 - sg.key) % 12) & 1)
                 m |= 1u << i;
         keys_pic(DX + 11, DY + 22, m, sg.scale ? 4097u << sg.key : 0u, c2);
+        return;
+    }
+    if (st.view == V_GLO && st.gpg == 4) {
+        out_pic();
         return;
     }
     if (el < 0 || st.lfo) {
@@ -746,7 +784,6 @@ static void part_pic(uint32_t now)
 }
 
 /* --------------------------------------------------------------- the panels --- */
-static float loud(int t) { return fm_clampf(1.0f + 0.13f * fm_log2f(o_lev[t] + 0.001f), 0.0f, 1.0f); }
 static void top_bar(uint32_t now)        /* play, record; the tracks (home has them already: what is heard); the tempo */
 {
     char t[24] = "";
@@ -809,10 +846,11 @@ static void rows(uint32_t now)                   /* the parts of the track shown
     if (!seen(20, 38))
         return;
     if (st.view == V_GLO) {
-        static const char *const GN[4] = {"SONG", "KEY", "ECHO", "REVERB"};
-        for (i = 0; i < 4; i++) {
-            rbox(2 + 59 * i, 20, 58, 16, i == st.gpg ? th->ink : th->title);
-            txc(31 + 59 * i, 21, &FONT_XS, GN[i], i == st.gpg ? th->panel : th->ink);
+        static const char *const GN[5] = {"SONG", "KEY", "ECHO", "REVERB", "OUT"};
+        for (i = 0; i < 5; i++) {
+            static const uint8_t GX[6] = {2, 49, 91, 139, 196, 238};
+            rbox(GX[i], 20, GX[i + 1] - GX[i] - 1, 16, i == st.gpg ? th->ink : th->title);
+            txc((GX[i] + GX[i + 1]) / 2, 21, &FONT_XS, GN[i], i == st.gpg ? th->panel : th->ink);
         }
         return;
     }
@@ -1271,6 +1309,13 @@ static void global(uint32_t now)
 {
     char t[12] = "";
     if (!st.gpg) { cat(t, "CPU "); catu(t, plat_cpu_pct()); cat(t, " %"); }
+    if (st.gpg == 4) {
+        title("Output", !plat_usb_alive() ? "No computer" : plat_usb_audio_rec() ? "Listening" : "Connected", ORANGE, 0, 0, 1);
+        if (!hints(now))
+            part_pic(now);
+        knob4(0, "Sound", set.out == OUT_SPK ? "Speaker" : set.out == OUT_USB ? "USB" : "Both", set.out == OUT_SPK ? 0.0f : set.out == OUT_USB ? 1.0f : 0.5f, 0.0f, ORANGE);
+        return;
+    }
     title(st.gpg ? "Key" : "Master", st.gpg ? 0 : t, ORANGE, 0, 0, 1);
     if (!hints(now))
         part_pic(now);

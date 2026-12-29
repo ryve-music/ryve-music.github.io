@@ -718,11 +718,13 @@ static void osc_ens(voice_t *v, const rt_t *r, float *a, float *b, float hz)
     v->klp = fm_flush(v->klp); v->kdc = fm_flush(v->kdc);
 }
 
+volatile float eng_bend[NT];
 static float npit[NS] = {57.0f, 57.0f, 57.0f, 57.0f};           /* the newest note's pitch */
 static void voice_run(int s, int vi, float *L, float *R, uint32_t n, int show)
 {
     voice_t *v = &vc[s][vi];
     const rt_t *r = &rt[s];
+    const float bend = eng_bend[s];
     uint32_t i, j;
     for (i = 0; i < n; i += CTL) {
         float e0 = v->env, e1, hz, cut, amp0, amp1, pan, a[CTL], b[CTL], fc;
@@ -745,7 +747,7 @@ static void voice_run(int s, int vi, float *L, float *R, uint32_t n, int show)
             return;
         }
         v->pit += (v->tgt - v->pit) * r->gli;
-        hz = 440.0f * fm_exp2f((v->pit - 69.0f + r->tune + 0.012f * v->vdet) / 12.0f);
+        hz = 440.0f * fm_exp2f((v->pit - 69.0f + r->tune + bend + 0.012f * v->vdet) / 12.0f);
         hz = fm_clampf(hz, 20.0f, 12000.0f);
         for (j = 0; j < CTL; j++)
             a[j] = b[j] = 0.0f;
@@ -934,7 +936,7 @@ static void drums_run(int t, float *L, float *R, uint32_t n)
 }
 
 /* ------------------------------------------------------------ notes: the keys and the clips, through the scale, the chord, the arpeggiator --- */
-#define QN 64u
+#define QN 128u
 static volatile uint32_t nq[QN];
 static volatile uint32_t nq_w, nq_r;
 static volatile uint32_t flush_;
