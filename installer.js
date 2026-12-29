@@ -814,7 +814,22 @@ class Updater {
 
 /* ------------------------------------------------ l'installation, dans la page --- */
 const $ = (i) => document.getElementById(i), FW = JSON.parse($("data").textContent);
-const SAY = {
+/* la langue de la page */
+const EN = document.documentElement.lang === "en", L = (fr, en) => (EN ? en : fr);
+const SAY = EN ? {
+  start: "FM-1 found.", verify: "Checking the firmware.", loader: "The FM-1 is switching to update mode.",
+  write: "Writing. Don't unplug the cable or turn off the FM-1.", reboot: "The FM-1 is restarting.",
+  stopped: "The install stopped partway. Plug the USB cable back in and try again.",
+  denied: "The browser isn't allowed to use MIDI. Allow MIDI to the left of the site's address, then try again.",
+  notfound: "FM-1 not found. Check that it's on and that the cable carries data, then close any software and tabs using MIDI.",
+  model: "The connected device isn't an FM-1.", lost: "The USB connection dropped. Plug the FM-1 back in and try again.",
+  noloader: "Can't find the FM-1 in update mode. Plug the cable back in and try again: it stays in that mode until the update is done.",
+  noreturn: "The FM-1 didn't come back. Turn it off and on again.",
+  mismatch: "Writing is done, but the FM-1 reports another version: ",
+  badpkg: "The firmware file is damaged. Reload the page.",
+  open: "Your FM-1 is running M-VAVE's Open firmware. First put the original firmware back from this page, then install this one.",
+  foreign: "The FM-1 is waiting for an M-VAVE update. Nothing was written: finish it with M-VAVE's tool, or put the original firmware back from this page. The FM-1's answer: ",
+} : {
   start: "Le FM-1 est trouvé.", verify: "Vérification du firmware.", loader: "Le FM-1 passe en mode mise à jour.",
   write: "Écriture en cours. Ne débranche pas le câble et n'éteins pas le FM-1.", reboot: "Le FM-1 redémarre.",
   stopped: "L'installation s'est arrêtée en route. Rebranche le câble USB et réessaie.",
@@ -846,10 +861,10 @@ const bar = (p) => {
   $("dbar").hidden = p == null;
   if (p == null) return;
   p = Math.max(0, Math.min(100, p));
-  $("dbar").style.setProperty("--p", p + "%"); $("dbar").setAttribute("aria-valuenow", Math.round(p)); $("dn").textContent = Math.round(p) + " %";
+  $("dbar").style.setProperty("--p", p + "%"); $("dbar").setAttribute("aria-valuenow", Math.round(p)); $("dn").textContent = Math.round(p) + L(" %", "%");
 };
 /* no: le bouton de gauche, yes: celui de droite (null: caché) */
-const buttons = (no, yes) => { $("dno").hidden = !no; $("dno").textContent = no || ""; $("dgo").hidden = !yes; $("dgo").textContent = yes || ""; $("dgo").classList.toggle("main", yes !== "Copier le lien"); };
+const buttons = (no, yes) => { $("dno").hidden = !no; $("dno").textContent = no || ""; $("dgo").hidden = !yes; $("dgo").textContent = yes || ""; $("dgo").classList.toggle("main", yes !== L("Copier le lien", "Copy the link")); };
 const lock = (on) => { writing = on; document.querySelectorAll("[data-install],#stockfile").forEach((b) => { b.disabled = on; }); };
 addEventListener("beforeunload", (e) => { if (writing) { e.preventDefault(); e.returnValue = ""; } });
 addEventListener("resize", room);
@@ -860,19 +875,19 @@ function open(j) {
   $("dock").hidden = false; $("dports").hidden = true; bar(null);
   $("dh").textContent = j.title;
   if (!navigator.requestMIDIAccess) {
-    $("dc").hidden = true; buttons("Fermer", "Copier le lien");
-    again = () => { const u = location.origin + location.pathname + (j.id ? "#" + j.id : ""); navigator.clipboard.writeText(u).then(() => text("Lien copié : " + u), () => text(u)); };
-    text("L'installation se fait sur un ordinateur, avec Chrome ou Edge et le FM-1 branché en USB. Ouvre cette page là-bas.");
+    $("dc").hidden = true; buttons(L("Fermer", "Close"), L("Copier le lien", "Copy the link"));
+    again = () => { const u = location.origin + location.pathname + (j.id ? "#" + j.id : ""); navigator.clipboard.writeText(u).then(() => text(L("Lien copié : ", "Link copied: ") + u), () => text(u)); };
+    text(L("L'installation se fait sur un ordinateur, avec Chrome ou Edge et le FM-1 branché en USB. Ouvre cette page là-bas.", "You install from a computer, with Chrome or Edge and the FM-1 plugged in over USB. Open this page there."));
   } else {
-    $("dc").hidden = false; $("dok").checked = false; buttons("Annuler", "Installer"); $("dgo").disabled = true;
-    text("Branche le FM-1 en USB et allume-le. L'installation peut prendre quelques minutes, et ce que tu as enregistré dessus peut être effacé.");
+    $("dc").hidden = false; $("dok").checked = false; buttons(L("Annuler", "Cancel"), L("Installer", "Install")); $("dgo").disabled = true;
+    text(L("Branche le FM-1 en USB et allume-le. L'installation peut prendre quelques minutes, et ce que tu as enregistré dessus peut être effacé.", "Plug the FM-1 in over USB and turn it on. Installing can take a few minutes, and what you saved on it may be erased."));
   }
-  if ($("dgo").textContent !== "Installer") $("dgo").disabled = false;
+  if ($("dgo").textContent !== L("Installer", "Install")) $("dgo").disabled = false;
   $("dh").focus({ preventScroll: true });
 }
 const close = () => { if (writing) return; $("dock").hidden = true; job = again = null; room(); };
 function failed(t, midi) {
-  bar(null); text(t, true); buttons("Fermer", "Réessayer"); $("dgo").disabled = false; again = run;
+  bar(null); text(t, true); buttons(L("Fermer", "Close"), L("Réessayer", "Try again")); $("dgo").disabled = false; again = run;
   if (midi) ports(midi);
 }
 
@@ -880,15 +895,15 @@ async function run() {
   const j = job;
   again = null; $("dc").hidden = true; $("dports").hidden = true; buttons(null, null); bar(0);
   lock(true);
-  text("Quand le navigateur demande l'accès au MIDI, accepte.");
+  text(L("Quand le navigateur demande l'accès au MIDI, accepte.", "When the browser asks for MIDI access, accept."));
   let midi = null, up = null;
   try {
     try { midi = await navigator.requestMIDIAccess({ sysex: true }); } catch (_) { failed(SAY.denied); return; }
-    text("Recherche du FM-1.");
+    text(L("Recherche du FM-1.", "Looking for the FM-1."));
     let img = j.image;
     if (!img) {
       const r = await fetch(j.pkg);
-      if (!r.ok) throw new Error("le fichier du firmware n'a pas pu être chargé (" + r.status + ")");
+      if (!r.ok) throw new Error(L("le fichier du firmware n'a pas pu être chargé (", "the firmware file could not be loaded (") + r.status + ")");
       const raw = new Uint8Array(await r.arrayBuffer());
       try { if (productOf(raw) !== j.product) throw 0; img = logicalImage(raw); checkUfw(img); } catch (_) { throw fail("badpkg", ""); }
     }
@@ -911,7 +926,7 @@ async function run() {
     console.error(e);
     if (j.stock && e && e.code === "mismatch") finished(j);          /* l'original se nomme à sa façon */
     else if (e && SAY[e.code]) failed(SAY[e.code] + (/: $/.test(SAY[e.code]) ? e.detail || "" : ""), e.code === "notfound" ? midi : null);
-    else failed("Erreur : " + (e && e.message || e));
+    else failed(L("Erreur : ", "Error: ") + (e && e.message || e));
   } finally { if (up) keep(up.answered); lock(false); }
 }
 /* le compteur d'installations : une installation réussie télécharge un petit fichier de la release « compteur »,
@@ -924,19 +939,19 @@ function count(j) {
 }
 function finished(j) {
   count(j);
-  bar(100); $("dh").textContent = j.done; text(j.first); buttons("Fermer", null);
+  bar(100); $("dh").textContent = j.done; text(j.first); buttons(L("Fermer", "Close"), null);
 }
 /* introuvable : les ports au nom inhabituel, à essayer à la main */
 function ports(midi) {
   const up = updater(midi), names = up.ports().filter((n) => !up.askable(n));
   if (!names.length) return;
-  const p = document.createElement("p"); p.textContent = "Ton FM-1 porte peut-être un autre nom sur cet ordinateur. Si tu le reconnais, choisis-le :";
+  const p = document.createElement("p"); p.textContent = L("Ton FM-1 porte peut-être un autre nom sur cet ordinateur. Si tu le reconnais, choisis-le :", "Your FM-1 may have another name on this computer. If you recognize it, pick it:");
   $("dports").replaceChildren(p, ...names.map((n) => {
     const b = document.createElement("button"); b.type = "button"; b.className = "b"; b.textContent = n;
     b.addEventListener("click", async () => {
       b.disabled = true; let id = null;
       try { id = await updater(midi).probe(n); } catch (_) { /* pas de réponse */ }
-      if (id) { keep([n]); run(); } else { b.disabled = false; p.textContent = "Pas de FM-1 sur « " + n + " »."; }
+      if (id) { keep([n]); run(); } else { b.disabled = false; p.textContent = L("Pas de FM-1 sur « " + n + " ».", "No FM-1 on “" + n + "”."); }
     });
     return b;
   }));
@@ -948,20 +963,20 @@ $("dno").addEventListener("click", close);
 $("dgo").addEventListener("click", () => (again || run)());
 document.querySelectorAll("[data-install]").forEach((b) => b.addEventListener("click", () => {
   const f = FW.find((x) => x.id === b.dataset.install);
-  open({ id: f.id, pkg: f.pkg, product: f.product, title: "Installer " + f.name, done: f.name + " est installé", first: f.first + " Sur l'ordinateur, le FM-1 s'appelle maintenant " + f.usb + "." });
+  open({ id: f.id, pkg: f.pkg, product: f.product, title: L("Installer ", "Install ") + f.name, done: f.name + L(" est installé", " is installed"), first: f.first + L(" Sur l'ordinateur, le FM-1 s'appelle maintenant ", " On the computer, the FM-1 is now called ") + f.usb + "." });
 }));
 $("stockfile").addEventListener("change", async (e) => {
   const file = e.target.files[0]; e.target.value = "";
   if (!file || writing) return;
-  let why = "Ce n'est pas le firmware d'origine du FM-1. Reprends le fichier du lien.";
+  let why = L("Ce n'est pas le firmware d'origine du FM-1. Reprends le fichier du lien.", "This isn't the FM-1's original firmware. Use the file from the link.");
   try {
     const raw = new Uint8Array(await file.arrayBuffer()), sha256 = await sha256hex(raw), product = productOf(raw);
     if (IS_STOCK(product)) {
-      why = "Ce fichier est abîmé ou modifié. Télécharge-le à nouveau.";
+      why = L("Ce fichier est abîmé ou modifié. Télécharge-le à nouveau.", "This file is damaged or modified. Download it again.");
       const image = logicalImage(raw); checkUfw(image); stockChecksum(product, raw.length, sha256);
-      open({ image, product, sha256, stock: true, title: "Remettre le firmware d'origine", done: "Le firmware d'origine est de retour", first: "Ton FM-1 a redémarré sur le firmware de M-VAVE." });
+      open({ image, product, sha256, stock: true, title: L("Remettre le firmware d'origine", "Put the original firmware back"), done: L("Le firmware d'origine est de retour", "The original firmware is back"), first: L("Ton FM-1 a redémarré sur le firmware de M-VAVE.", "Your FM-1 restarted on M-VAVE's firmware.") });
       return;
     }
   } catch (_) { /* why */ }
-  open({ title: "Remettre le firmware d'origine" }); $("dc").hidden = true; text(why, true); buttons("Fermer", null);
+  open({ title: L("Remettre le firmware d'origine", "Put the original firmware back") }); $("dc").hidden = true; text(why, true); buttons(L("Fermer", "Close"), null);
 });
